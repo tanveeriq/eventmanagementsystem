@@ -1,0 +1,30 @@
+@model IEnumerable<EventManagementSystem.Models.Event>
+@{
+    ViewData["Title"] = "Event Summary Report";
+}
+<h2 class="mb-4">Event Summary Report</h2>
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Venue</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Tickets</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Title</td>
+                <td>@e.Category</td>
+                <td>@e.Venue</td>
+                <td>@e.StartDate.ToString("MMM dd, yyyy")</td>
+                <td>@e.EndDate.ToString("MMM dd, yyyy")</td>
+                <td>@(e.Tickets != null ? e.Tickets.Count : 0)</td>
+            </tr>
+        }
+    </tbody>
+</table> 

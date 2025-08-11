@@ -1,0 +1,32 @@
+@model IEnumerable<EventManagementSystem.Models.Payment>
+@{
+    ViewData["Title"] = "Payments Report";
+}
+<h2 class="mb-4">Payments Report</h2>
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Event</th>
+            <th>Attendee</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Payment Date</th>
+            <th>Transaction ID</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.EventAttendeeRegistration?.Event?.Title</td>
+                <td>@p.EventAttendeeRegistration?.User?.Email</td>
+                <td>$@p.Amount.ToString("F2")</td>
+                <td>@p.PaymentMethod</td>
+                <td>@p.PaymentDate.ToString("g")</td>
+                <td>@p.TransactionId</td>
+                <td>@p.Status</td>
+            </tr>
+        }
+    </tbody>
+</table> 

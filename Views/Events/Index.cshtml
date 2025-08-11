@@ -1,0 +1,62 @@
+@model IEnumerable<EventManagementSystem.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+    var isAdminOrOrganizer = User.IsInRole("Admin") || User.IsInRole("Organizer");
+}
+
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center" style="margin-top: 20px;">
+                <div>
+                    <h1 class="h2 mb-0" style="color: #32373c; font-weight: 700;">
+                        <i class="fas fa-calendar-alt me-2" style="color: #f1d204;"></i>Upcoming Events
+                    </h1>
+                    <p class="text-muted mb-0">Discover and explore exciting events happening soon</p>
+                </div>
+                @if (isAdminOrOrganizer)
+                {
+                    <div>
+                        <a class="btn" asp-action="Create" style="background: #f1d204; color: #32373c; border: 2px solid #f1d204; padding: 12px 24px; border-radius: 5px; font-weight: 600; text-decoration: none; transition: all 0.3s ease;">
+                            <i class="fas fa-plus me-2"></i>Create New Event
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                @if (!string.IsNullOrEmpty(item.BannerImage))
+                {
+                    <img src="@item.BannerImage" class="card-img-top" alt="@item.Title" style="object-fit:cover; height:180px;">
+                }
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-semibold">@item.Title</h5>
+                    <span class="badge bg-gradient" style="background:linear-gradient(90deg,#0d6efd,#6610f2);color:#fff;">@item.Category</span>
+                    <p class="card-text mt-2">@item.Description?.Substring(0, Math.Min(item.Description.Length, 100))@(item.Description?.Length > 100 ? "..." : "")</p>
+                    <div class="mb-2 text-muted small">
+                        <i class="bi bi-geo-alt"></i> @item.Venue<br />
+                        <i class="bi bi-calendar-event"></i> @item.StartDate.ToString("MMM dd, yyyy") - @item.EndDate.ToString("MMM dd, yyyy")
+                    </div>
+                    <div class="mt-auto">
+                        <a class="btn w-100" asp-action="Details" asp-route-id="@item.EventId" style="background: #f1d204; color: #32373c; border: 2px solid #f1d204; padding: 8px 16px; border-radius: 5px; font-weight: 600; text-decoration: none; transition: all 0.3s ease;">View Details</a>
+                        @if (isAdminOrOrganizer)
+                        {
+                            <div class="mt-2 d-flex justify-content-between">
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.EventId">Edit</a>
+                                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.EventId">Delete</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

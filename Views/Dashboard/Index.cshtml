@@ -1,0 +1,56 @@
+@model EventManagementSystem.Controllers.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1 class="mb-4 fw-bold">Admin/Organizer Dashboard</h1>
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Events</h5>
+                <p class="display-5 fw-bold">@Model.TotalEvents</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-info shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Tickets</h5>
+                <p class="display-5 fw-bold">@Model.TotalTickets</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Registrations</h5>
+                <p class="display-5 fw-bold">@Model.TotalRegistrations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Payments</h5>
+                <p class="display-5 fw-bold">@Model.TotalPayments</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Revenue</h5>
+                <p class="display-4 fw-bold text-success">$@Model.TotalRevenue.ToString("F2")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 d-flex align-items-center justify-content-center">
+        <div>
+            <a class="btn btn-outline-primary btn-lg mb-2 w-100" asp-action="EventReport">Event Summary Report</a>
+            <a class="btn btn-outline-info btn-lg mb-2 w-100" asp-action="TicketSalesReport">Ticket Sales Report</a>
+            <a class="btn btn-outline-success btn-lg w-100" asp-action="PaymentsReport">Payments Report</a>
+        </div>
+    </div>
+</div> 

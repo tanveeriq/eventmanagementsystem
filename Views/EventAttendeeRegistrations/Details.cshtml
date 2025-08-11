@@ -1,0 +1,48 @@
+@model EventManagementSystem.Models.EventAttendeeRegistration
+@{
+    ViewData["Title"] = "Attendee Details";
+}
+
+<!-- Full Width Progress Bar -->
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="progress mb-4" style="height: 3rem; border-radius: 5px; margin-top: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 5px 0 0 5px;">1: Select</div>
+                <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center;">2: Registration</div>
+                <div class="progress-bar bg-primary" role="progressbar" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #f1d204, #e6c200) !important; color: #32373c !important;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">3: Attendee Details</div>
+                <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 0 5px 5px 0;">4: Checkout</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Centered Content -->
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <h3 class="card-title mb-3">Attendee Details</h3>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Attendee Email</dt>
+                    <dd class="col-sm-8">@Model.User?.Email</dd>
+                    <dt class="col-sm-4">Event</dt>
+                    <dd class="col-sm-8">@Model.Event?.Title</dd>
+                    <dt class="col-sm-4">Ticket Type</dt>
+                    <dd class="col-sm-8">@Model.Ticket?.TicketType</dd>
+                    <dt class="col-sm-4">Quantity</dt>
+                    <dd class="col-sm-8">@Model.Quantity</dd>
+                    <dt class="col-sm-4">Total Amount</dt>
+                    <dd class="col-sm-8">$@Model.TotalAmount.ToString("F2")</dd>
+                    <dt class="col-sm-4">Registration Date</dt>
+                    <dd class="col-sm-8">@Model.RegistrationDate.ToString("g")</dd>
+                </dl>
+                <form asp-controller="Payments" asp-action="Create" method="get" class="mt-4">
+                    <input type="hidden" name="registrationId" value="@Model.RegistrationId" />
+                    <button type="submit" style="background-color: #f1d204; color: #32373c; border: 2px solid #f1d204; padding: 12px 24px; border-radius: 5px; font-weight: 600; width: 100%;">Proceed to Checkout</button>
+                </form>
+            </div>
+        </div>
+        <a class="btn btn-outline-secondary" asp-action="Create" asp-route-eventId="@Model.EventId" asp-route-ticketId="@Model.TicketId">Back to Registration</a>
+    </div>
+</div>

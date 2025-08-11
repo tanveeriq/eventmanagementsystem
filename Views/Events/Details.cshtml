@@ -1,0 +1,81 @@
+@model EventManagementSystem.Models.Event
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center" style="margin-top: 20px;">
+                <div>
+                    <h1 class="h2 mb-0" style="color: #32373c; font-weight: 700;">
+                        <i class="fas fa-calendar-check me-2" style="color: #f1d204;"></i>Event Details
+                    </h1>
+                    <p class="text-muted mb-0">View complete information about this event</p>
+                </div>
+                <div>
+                                            <a class="btn btn-outline-secondary" asp-action="Index" style="padding: 10px 20px; border-radius: 5px; font-weight: 600; text-decoration: none;">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Events
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="row mb-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0 mb-3">
+            @if (!string.IsNullOrEmpty(Model.BannerImage))
+            {
+                <img src="@Url.Content(Model.BannerImage)" class="card-img-top" alt="@Model.Title" style="object-fit:cover; height:260px;">
+            }
+            <div class="card-body">
+                <h2 class="card-title fw-bold">@Model.Title</h2>
+                <span class="badge bg-gradient mb-2" style="background:linear-gradient(90deg,#0d6efd,#6610f2);color:#fff;">@Model.Category</span>
+                <p class="card-text">@Model.Description</p>
+                <div class="mb-2 text-muted small">
+                    <i class="bi bi-geo-alt"></i> @Model.Venue<br />
+                    <i class="bi bi-calendar-event"></i> @Model.StartDate.ToString("MMM dd, yyyy") - @Model.EndDate.ToString("MMM dd, yyyy")
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="mb-4">
+                                    <div class="progress" style="height: 3rem; border-radius: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #f1d204, #e6c200) !important; color: #32373c !important; border-radius: 5px 0 0 5px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">1: Select</div>
+                    <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center;">2: Registration</div>
+                    <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center;">3: Attendee Details</div>
+                    <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 0 5px 5px 0;">4: Checkout</div>
+                </div>
+        </div>
+        <h4 class="fw-semibold mb-3">Available Tickets</h4>
+        @if (Model.Tickets != null && Model.Tickets.Any())
+        {
+            <div class="row row-cols-1 g-3">
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <div class="col">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">@ticket.TicketType</h5>
+                                <p class="card-text mb-1"><span class="fw-semibold">Price:</span> $@ticket.Price.ToString("F2")</p>
+                                <p class="card-text mb-1"><span class="fw-semibold">Available:</span> @ticket.QuantityAvailable</p>
+                                <p class="card-text small text-muted">Sales: @ticket.SalesStartDate.ToString("MMM dd") - @ticket.SalesEndDate.ToString("MMM dd")</p>
+                                <a class="btn btn-primary w-100 mt-2" asp-controller="EventAttendeeRegistrations" asp-action="Create" asp-route-eventId="@Model.EventId" asp-route-ticketId="@ticket.TicketId">Register</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">No tickets available for this event.</div>
+        }
+    </div>
+</div>
+
+

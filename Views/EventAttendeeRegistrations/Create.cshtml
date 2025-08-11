@@ -1,0 +1,151 @@
+@model EventManagementSystem.Models.EventAttendeeRegistration
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center" style="margin-top: 20px;">
+                <div>
+                    <h1 class="h2 mb-0" style="color: #32373c; font-weight: 700;">
+                        <i class="fas fa-user-plus me-2" style="color: #f1d204;"></i>Create Registration
+                    </h1>
+                    <p class="text-muted mb-0">Register for your selected event and ticket</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-4 mb-4">
+        @if (ViewBag.Event != null)
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Event Summary</h5>
+                </div>
+                <div class="card-body">
+                                            <h6>@ViewBag.Event?.Title</h6>
+                        <p class="text-muted mb-2">@ViewBag.Event?.Venue</p>
+                        <p class="text-muted mb-2">@ViewBag.Event?.StartDate.ToString("MMM dd, yyyy")</p>
+                    @if (!string.IsNullOrEmpty(ViewBag.Event?.BannerImage))
+                    {
+                        <img src="@ViewBag.Event.BannerImage" class="img-fluid rounded mb-3" alt="Event Banner" />
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Order Summary</h5>
+            </div>
+            <div class="card-body">
+                <div id="orderSummary">
+                    <p><strong>Ticket Type:</strong> <span id="ticketType">-</span></p>
+                    <p><strong>Quantity:</strong> <span id="quantity">1</span></p>
+                    <p><strong>Price per Ticket:</strong> $<span id="pricePerTicket">-</span></p>
+                    <hr>
+                    <p><strong>Total Amount:</strong> $<span id="totalAmount">-</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <!-- Progress Bar -->
+        <div class="progress mb-4" style="height: 3rem; border-radius: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 5px 0 0 5px;">1: Select</div>
+            <div class="progress-bar bg-primary" role="progressbar" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #f1d204, #e6c200) !important; color: #32373c !important;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">2: Registration</div>
+            <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center;">3: Attendee Details</div>
+            <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 0 5px 5px 0;">4: Checkout</div>
+        </div>
+
+        <form asp-action="Create" method="post" class="needs-validation" novalidate id="registrationForm" data-ticket-price="@(ViewBag.TicketPrice ?? 0)">
+            <div asp-validation-summary="All" class="alert alert-danger"></div>
+            
+            <input type="hidden" asp-for="EventId" value="@(ViewBag.EventId ?? 0)" />
+            <input type="hidden" asp-for="TicketId" value="@(ViewBag.TicketId ?? 0)" />
+            <input type="hidden" asp-for="PaymentStatus" value="Pending" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Quantity" class="control-label">Quantity</label>
+                <input asp-for="Quantity" class="form-control" type="number" min="1" value="1" id="quantityInput" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+
+            @if (User?.Identity?.IsAuthenticated != true)
+            {
+                <div class="user-registration-section mb-4">
+                    <h5>New User Registration</h5>
+                    <div class="mb-3">
+                        <label for="FullName" class="form-label">Full Name</label>
+                        <input type="text" id="FullName" name="FullName" class="form-control" required />
+                        <div class="invalid-feedback">Please provide your full name.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Email" class="form-label">Email</label>
+                        <input type="email" id="Email" name="Email" class="form-control" required />
+                        <div class="invalid-feedback">Please provide a valid email address.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Password" class="form-label">Password</label>
+                        <input type="password" id="Password" name="Password" class="form-control" required />
+                        <div class="invalid-feedback">Please provide a password.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="PhoneNumber" class="form-label">Phone Number</label>
+                        <input type="tel" id="PhoneNumber" name="PhoneNumber" class="form-control" required />
+                        <div class="invalid-feedback">Please provide a valid phone number.</div>
+                    </div>
+                </div>
+            }
+
+            <div class="form-group">
+                <button type="submit" id="submitBtn" style="background-color: #f1d204; color: #32373c; border: 2px solid #f1d204; padding: 12px 24px; border-radius: 5px; font-weight: 600; width: 100%;">Continue</button>
+            </div>
+            <div class="form-group mt-3">
+                <a asp-action="Index" class="btn btn-outline-secondary w-20">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Get ticket price from server
+        var ticketPrice = parseFloat(document.getElementById('registrationForm').getAttribute('data-ticket-price')) || 0;
+        
+        // Update order summary when quantity changes
+        document.getElementById('quantityInput').addEventListener('change', function() {
+            updateOrderSummary();
+        });
+
+        function updateOrderSummary() {
+            const quantity = parseInt(document.getElementById('quantityInput').value) || 1;
+            const pricePerTicket = parseFloat(ticketPrice) || 0;
+            const totalAmount = quantity * pricePerTicket;
+
+            document.getElementById('quantity').textContent = quantity;
+            document.getElementById('pricePerTicket').textContent = pricePerTicket.toFixed(2);
+            document.getElementById('totalAmount').textContent = totalAmount.toFixed(2);
+        }
+
+        // Initialize order summary
+        updateOrderSummary();
+
+        // Form validation
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            if (!this.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            this.classList.add('was-validated');
+        });
+    </script>
+}

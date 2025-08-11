@@ -1,0 +1,84 @@
+@model EventManagementSystem.Models.Payment
+@{
+    ViewData["Title"] = "Checkout & Payment";
+}
+
+<!-- Full Width Progress Bar -->
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="progress mb-4" style="height: 3rem; margin-top: 30px; border-radius: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 5px 0 0 5px;">1: Select</div>
+                <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center;">2: Registration</div>
+                <div class="progress-bar bg-light text-dark" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center;">3: Attendee Details</div>
+                                       <div class="progress-bar bg-primary" role="progressbar" style="width: 25%; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #f1d204, #e6c200) !important; color: #32373c !important; border-radius: 0 5px 5px 0;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">4: Checkout</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Centered Content -->
+<div class="row justify-content-center">
+    <div class="col-lg-7" style="margin-bottom: 20px;">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3 class="card-title mb-1" style="color: #32373c; font-weight: 700;">
+                            <i class="fas fa-credit-card me-2" style="color: #f1d204;"></i>Checkout & Payment
+                        </h3>
+                        <p class="text-muted mb-0">Complete your payment to finalize registration</p>
+                    </div>
+                </div>
+                <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                    <input type="hidden" asp-for="RegistrationId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input asp-for="Amount" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="PaymentMethod" class="form-label"></label>
+                        <select asp-for="PaymentMethod" class="form-select" required>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="PayPal">PayPal</option>
+                            <option value="UPI">UPI</option>
+                        </select>
+                        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="PaymentDate" class="form-label"></label>
+                        <input asp-for="PaymentDate" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="TransactionId" class="form-label"></label>
+                        <input asp-for="TransactionId" class="form-control" placeholder="Auto-generated on payment" readonly />
+                        <span asp-validation-for="TransactionId" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn w-100" style="background: #f1d204; color: #32373c; border: 2px solid #f1d204; padding: 12px 24px; border-radius: 5px; font-weight: 600; transition: all 0.3s ease;">Simulate Payment</button>
+                </form>
+            </div>
+        </div>
+        <a class="btn btn-outline-secondary" asp-controller="EventAttendeeRegistrations" asp-action="Details" asp-route-id="@Model.RegistrationId">Back to Registration Details</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            'use strict';
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+}
